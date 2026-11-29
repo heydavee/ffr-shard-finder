@@ -121,7 +121,6 @@ section.result{display:grid;gap:22px;padding-block:0 22px}
 .pill.miss{background:var(--miss-soft);color:var(--miss)}
 .pill.idle{background:var(--sunk);color:var(--muted)}
 .loc .name{font-weight:700}
-.loc .name em{font-style:normal;font-weight:400;color:var(--muted);margin-left:6px;font-size:14px}
 .loc .num{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .loc .num b{color:var(--ink)}
 .loc ul{grid-column:2 / 4;margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
@@ -576,10 +575,10 @@ function render(){
     html += `<div class="chgroup"><h3>${esc(t("chapter"))} ${ch}</h3>`;
     for (const {l, missing} of rows) {
       shown++;
-      const primary = lang === "de" ? l.de : l.en, secondary = lang === "de" ? l.en : l.de;
+      const name = lang === "de" ? l.de : l.en;
       html += `<div class="loc" id="loc-${l.idx}">
         <span class="pill ${l.state}">${esc(t("st_" + l.state))}</span>
-        <div class="name">${esc(primary)}<em>${esc(secondary)}</em></div>
+        <div class="name">${esc(name)}</div>
         <div class="num"><b>${l.n}</b>/${l.of}</div>`;
       if (missing.length) {
         html += `<ul>${missing.map(s => `<li><code>#${s.guideNo}</code><span>${esc(lang === "de" ? s.de : s.en)}</span></li>`).join("")}</ul>`;
